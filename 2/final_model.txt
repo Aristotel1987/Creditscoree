@@ -1,0 +1,49 @@
+Microsoft Windows [Version 10.0.19045.5247]
+(c) Корпорация Майкрософт (Microsoft Corporation). Все права защищены.
+
+C:\Users\user\Documents\Step20\Svg>python as.py
+C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\site-packages\statsmodels\tsa\base\tsa_model.py:473: ValueWarning: An unsupported index was provided. As a result, forecasts cannot be generated. To use the model for forecasting, use one of the supported classes of index.
+  self._init_dates(dates, freq)
+C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\site-packages\statsmodels\tsa\base\tsa_model.py:473: ValueWarning: An unsupported index was provided. As a result, forecasts cannot be generated. To use the model for forecasting, use one of the supported classes of index.
+  self._init_dates(dates, freq)
+C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\site-packages\statsmodels\tsa\base\tsa_model.py:473: ValueWarning: An unsupported index was provided. As a result, forecasts cannot be generated. To use the model for forecasting, use one of the supported classes of index.
+  self._init_dates(dates, freq)
+============================================================
+ARIMA(1,1,1) с экзогенной переменной UNRATE_lag5
+============================================================
+
+AIC: -56.40
+BIC: -42.25
+Log-Likelihood: 32.20
+
+Коэффициенты:
+  x1: 0.020908 (p-value: 0.291599)
+  ar.L1: 0.867750 (p-value: 0.000000)
+  ma.L1: -0.690748 (p-value: 0.000000)
+  sigma2: 0.045397 (p-value: 0.000000)
+
+Ljung-Box тест (10 лагов): p-value = 0.685647
+Jarque-Bera тест: p-value = 0.000000
+(
+
+Прогноз на 12 месяцев (среднее): 1.6696
+
+C:\Users\user\Documents\Step20\Svg>python as.py
+\Delta y_t = 0.0209 \cdot \text{UNRATE}_{t-5} + 0.8678 \cdot \Delta y_{t-1} - 0.6907 \cdot \varepsilon_{t-1} + \varepsilon_t,
+\quad \varepsilon_t \sim \mathcal{N}(0,\,0.0454)
+Где:
+• 
+ 
+ – доля дефолтов в месяц 
+ 
+ (в процентах);
+• 
+ 
+ – первая разность ряда дефолтов (обеспечивает стационарность);
+• 
+ 
+ – уровень безработицы за 5 месяцев до текущего момента;
+• 
+ 
+ – белый шум (ошибка модели) с дисперсией 
+ 

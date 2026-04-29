@@ -1,0 +1,146 @@
+Название колонки
+Описание
+1
+CREDIT_SCORE 
+Кредитный скоринг
+2
+FIRST_PAYMENT_DATE 
+Дата первого платежа
+3
+FIRST_TIME_HOMEBUYER_FLAG 
+Флаг первого покупателя жилья
+4
+MATURITY_DATE 
+Дата погашения
+5
+MSA
+Metropolitan Statistical Area код
+6
+MI_PERCENTAGE
+Процент ипотечного страхования
+7
+NUMBER_OF_UNITS
+Количество единиц в недвижимости
+8
+OCCUPANCY_STATUS 
+Статус занятости
+9
+ORIGINAL_CLTV
+Исходный Combined Loan-to-Value
+10
+ORIGINAL_DTI 
+Исходный Debt-to-Income Ratio
+11
+ORIGINAL_UPB 
+Исходный Unpaid Principal Balance
+12
+ORIGINAL_LTV 
+Исходный Loan-to-Value
+13
+ORIGINAL_INTEREST_RATE 
+Исходная процентная ставка
+14
+CHANNEL 
+Канал происхождения кредита
+15
+PREPAYMENT_PENALTY_FLAG 
+Флаг штрафа за досрочное погашение
+16
+AMORTIZATION_TYPE 
+Тип амортизации (FRM/ARM)
+17
+PROPERTY_STATE
+Штат недвижимости
+18
+PROPERTY_TYPE 
+Тип недвижимости
+19
+POSTAL_CODE 
+Почтовый индекс (первые 3 цифры)
+20
+LOAN_SEQUENCE_NUMBER
+Уникальный идентификатор кредита
+21
+LOAN_PURPOSE
+Цель кредита
+2. Monthly Performance Data File (Файл с ежемесячными данными о выполнении)
+По документации, файл производительности называется historical_data_time_YYYYQn.txt (или historical_data_excl_time_YYYYQn.txt для Non-Standard), но детальное описание колонок начинается со страницы 10 документа. На основе стандартной структуры Freddie Mac, колонки включают:
+Позиция
+Название колонки
+Описание
+1
+LOAN_SEQUENCE_NUMBER 
+Уникальный идентификатор кредита
+2
+MONTHLY_REPORTING_PERIOD 
+Период отчетности (YYYYMM)
+3
+CURRENT_UPB 
+Текущий непогашенный остаток
+4
+CURRENT_DELINQUENCY_STATUS
+Текущий статус просрочки
+5
+ZERO_BALANCE_CODE 
+Код нулевого баланса (причины погашения)
+6
+ZERO_BALANCE_DATE 
+Дата достижения нулевого баланса
+7
+LAST_PAID_INSTALLMENT_DATE 
+Дата последнего оплаченного платежа
+8
+FORECLOSURE_DATE
+Дата начала процедуры foreclosure
+9
+DISPOSITION_DATE 
+Дата реализации недвижимости
+10
+FORECLOSURE_COSTS 
+Расходы на foreclosure
+11
+PROPERTY_PRESERVATION_COSTS 
+Расходы на сохранение недвижимости
+12
+ASSET_RECOVERY_COSTS 
+Расходы на восстановление активов
+13
+MISCELLANEOUS_EXPENSES 
+Прочие расходы
+14
+TAX_AND_INSURANCE_ADVANCES 
+Авансы по налогам и страховке
+15
+NET_SALE_PROCEEDS 
+Чистая выручка от продажи
+16
+MI_RECOVERIES 
+Возмещение от ипотечного страхования
+17
+NON_MI_RECOVERIES 
+Прочие возмещения
+18
+EXPENSES 
+Общие расходы
+19
+LEGAL_COSTS 
+Судебные издержки
+20
+MAINTENANCE_PRESERVATION_COSTS 
+Расходы на обслуживание и сохранение
+21
+TAX_AND_INSURANCE 
+Налоги и страхование
+22
+MISCELLANEOUS_EXPENSES_2
+Прочие расходы (дополнительно)
+23
+ACTUAL_LOSS 
+Фактический убыток
+24
+MODIFICATION_FLAG 
+Флаг модификации кредита
+25
+DEFECT_FLAG 
+Флаг дефекта
+ 

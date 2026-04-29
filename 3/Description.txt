@@ -1,0 +1,45 @@
+Этап 3. Конструирование признаков (Feature Engineering)
+На этом этапе из «сырых» объединённых данных (merged_performance_sample.parquet + макрофакторы) были созданы производные переменные, которые отражают:
+• 
+Поведение заёмщика – историю просрочек, их тяжесть и динамику.
+• 
+Финансовое положение – текущий LTV (с учётом изменения цен на жильё), отрицательный капитал, изменение LTV с момента выдачи.
+• 
+Макроэкономический фон – лаги и изменения безработицы, ипотечной ставки, цен на дома.
+• 
+Временные характеристики – возраст кредита, сезонность отчёта.
+• 
+Взаимодействия – комбинации LTV с безработицей, кредитного скора с LTV и т.д.
+Созданные признаки (примеры)
+Группа
+Признаки
+Поведенческие
+has_delinquency_3m, delinq_count_last3m, max_delinq_last3m, delinq_trend, serious_delinq_count_last3m, delinq_ratio_6m
+Финансовые
+current_ltv_adjusted, negative_equity, ltv_change, current_ltv_simple
+Макроэкономические
+UNRATE (безработица), UNRATE_change, UNRATE_lag1m…UNRATE_lag12m, MORTGAGE_RATE, MORTGAGE_RATE_change, HOUSE_PRICE, HOUSE_PRICE_YOY, HOUSE_PRICE_QOQ
+Временные
+months_since_origination, report_month, report_quarter, is_winter, is_summer
+Спреды
+rate_spread_mortgage, rate_spread_fed, mortgage_fed_spread
+Взаимодействия
+ltv_unrate_interaction, score_ltv_interaction, dti_unrate_interaction, delinquency_ltv_interaction
+Категориальные
+credit_score_category, dti_category, ltv_category, loan_purpose, property_type
+Целевая переменная
+Для обучения модели скоринга была создана бинарная переменная target_90d, равная 1, если через 3 месяца статус просрочки DELINQUENCY_STATUS >= 3 (дефолт), и 0 – в противном случае. Записи, для которых отсутствуют будущие 3 месяца, были удалены.
+Выходные файлы
+Файл
+Содержание
+feature_engineered_data.parquet 
+Полный датафрейм (447 089 записей) со всеми признаками, целевой переменной и служебными колонками (LOAN_SEQUENCE_NUMBER, DATE, year).
+feature_correlations.csv
+Корреляции каждого признака с целевой переменной target_90d (отсортированы по убыванию).
+
+Экономический смысл ключевых признаков
+•has_delinquency_3m – если заёмщик уже допускал просрочку в последние 3 месяца, это сильнейший предиктор будущего дефолта (hazard ratio > 15).
+• current_ltv_adjusted – отношение текущего долга к текущей оценке жилья (с учётом HPI). Превышение 100% сигнализирует об отрицательном капитале – факторе, стимулирующем дефолт.
+• UNRATE_lag5 – безработица 5 месяцев назад (оптимальный лаг, определённый на этапе 2) отражает макроэкономическое давление на способность платить.
+• months_since_origination – возраст кредита. Риск дефолта максимален в первые 2–3 года, затем снижается.
+Эти признаки легли в основу модели LightGBM (этап 5).
